@@ -1,0 +1,84 @@
+{{ 'results-30-days.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign title_tag = 'h2'
+  if section.location == 'template' and section.index == 1
+    assign title_tag = 'h1'
+  endif
+
+  assign product_src = blank
+  if product_image != blank
+    assign product_src = product_image | image_url: width: 1200
+  elsif product_image_url != blank
+    assign product_src = product_image_url
+  endif
+-%}
+
+<section class="results-30-days {% render 'section-classes', section: section %}">
+  <div class="results-30-days__root">
+    {%- if title != blank -%}
+      <{{ title_tag }} class="results-30-days__title">{{ title }}</{{ title_tag }}>
+    {%- endif -%}
+
+    <div class="results-30-days__layout">
+      {%- if section.blocks.size > 0 -%}
+        <ul class="results-30-days__stats">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'stat' -%}
+              <li class="results-30-days__stat" {{ block.shopify_attributes }}>
+                <span class="results-30-days__stat-value">{{ block.settings.value }}</span>
+                <span class="results-30-days__stat-label">{{ block.settings.label }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if product_src != blank -%}
+        <div class="results-30-days__media">
+          {%- if product_image != blank -%}
+            {{
+              product_image
+              | image_url: width: 1200
+              | image_tag:
+                class: 'results-30-days__media-image',
+                widths: '400, 600, 900, 1200',
+                sizes: '(min-width: 768px) 50vw, 100vw',
+                loading: 'lazy'
+            }}
+          {%- else -%}
+            <img class="results-30-days__media-image" src="{{ product_src }}" alt="" loading="lazy">
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if review_text != blank or review_author != blank -%}
+      <div class="results-30-days__review">
+        {%- if review_stars > 0 -%}
+          <div class="results-30-days__stars" aria-label="{{ review_stars }} out of 5 stars">
+            {%- for i in (1..review_stars) -%}
+              <span class="results-30-days__star">&#9733;</span>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if review_text != blank -%}
+          <div class="results-30-days__review-text">{{ review_text }}</div>
+        {%- endif -%}
+        {%- if review_author != blank -%}
+          <p class="results-30-days__review-author">{{ review_author }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if button_label != blank -%}
+      <div class="results-30-days__cta">
+        <a class="results-30-days__button" href="{{ button_url | default: '#' }}">{{ button_label }}</a>
+      </div>
+    {%- endif -%}
+
+    {%- if footnote != blank -%}
+      <div class="results-30-days__footnote">{{ footnote }}</div>
+    {%- endif -%}
+  </div>
+</section>
