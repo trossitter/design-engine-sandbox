@@ -1,0 +1,188 @@
+{%- render 'results-30-days',
+  section: section,
+  title: section.settings.title,
+  product_image: section.settings.product_image,
+  product_image_url: section.settings.product_image_url,
+  review_text: section.settings.review_text,
+  review_author: section.settings.review_author,
+  review_stars: section.settings.review_stars,
+  button_label: section.settings.button_label,
+  button_url: section.settings.button_url,
+  footnote: section.settings.footnote,
+  padding_top: section.settings.padding_top,
+  padding_bottom: section.settings.padding_bottom,
+  padding_top_mobile: section.settings.padding_top_mobile,
+  padding_bottom_mobile: section.settings.padding_bottom_mobile,
+  color_scheme: section.settings.color_scheme,
+  background: section.settings.background
+-%}
+
+{% schema %}
+{
+  "name": "Results 30 Days",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Results You Can Feel After Just 30 Days"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image (hand holding pill)"
+    },
+    {
+      "type": "text",
+      "id": "product_image_url",
+      "label": "Product image URL (fallback)",
+      "default": "https://cdn.shopify.com/s/files/1/0639/3511/9576/files/hand-pill.webp?v=1773141871&width=1200",
+      "info": "Used when no image is picked above."
+    },
+    {
+      "type": "header",
+      "content": "Review card"
+    },
+    {
+      "type": "range",
+      "id": "review_stars",
+      "label": "Star count",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "richtext",
+      "id": "review_text",
+      "label": "Review text",
+      "default": "<p>\"I've tried several natural OTC products claiming to provide similar effects, but nothing compares to Stasis.\"</p>"
+    },
+    {
+      "type": "text",
+      "id": "review_author",
+      "label": "Review author",
+      "default": "–Daniel P"
+    },
+    {
+      "type": "header",
+      "content": "Call to action"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "See the difference"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    },
+    {
+      "type": "richtext",
+      "id": "footnote",
+      "label": "Footnote",
+      "default": "<p>These claims are based on a survey.</p>"
+    },
+    {
+      "type": "select",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": "lg",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "sm", "label": "Small" },
+        { "value": "md", "label": "Medium" },
+        { "value": "lg", "label": "Large" },
+        { "value": "xl", "label": "X Large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": "lg",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "sm", "label": "Small" },
+        { "value": "md", "label": "Medium" },
+        { "value": "lg", "label": "Large" },
+        { "value": "xl", "label": "X Large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "padding_top_mobile",
+      "label": "Padding top (mobile)",
+      "default": "md",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "sm", "label": "Small" },
+        { "value": "md", "label": "Medium" },
+        { "value": "lg", "label": "Large" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom (mobile)",
+      "default": "md",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "sm", "label": "Small" },
+        { "value": "md", "label": "Medium" },
+        { "value": "lg", "label": "Large" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "solid",
+      "options": [
+        { "value": "none", "label": "None" },
+        { "value": "solid", "label": "Solid" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Stat value",
+          "default": "84%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Stat label",
+          "default": "reported improved energy.†"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Results 30 Days",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "84%", "label": "reported improved energy.†" } },
+        { "type": "stat", "settings": { "value": "81%", "label": "experienced less irritability.†" } },
+        { "type": "stat", "settings": { "value": "85%", "label": "said they felt tired less frequently.†" } },
+        { "type": "stat", "settings": { "value": "76%", "label": "felt better equipped to handle daily challenges.†" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
